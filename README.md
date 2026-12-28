@@ -66,7 +66,7 @@
 SHA-256：
 
 ```text
-b4bfea43a7b64d6094a8ea72f562e1b1fa164d55fce972111d1bee567be05f30
+1dd417ca98b73f910378833b24386fd6bf9b2ee2b816b413cbb6705a33837b26
 ```
 
 在 macOS 终端进入下载目录后运行：
