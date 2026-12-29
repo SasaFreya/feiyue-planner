@@ -1,10 +1,12 @@
+import {extend,validatePhase,untouched,type Phase,type RunningPhase} from './phases';
 import { emptyWorkspace, validWorkspace, type Workspace, type Task } from '../../lib/project-model';
 import {isFeature} from './feature-registry';
 import type { Entries } from '../../lib/planner-model';
 export type Session = {id:string;taskId:string;projectId:string;start:number;end:number|null;heartbeat:number;source:'timer'|'manual';review?:boolean;titleSnapshot?:string;projectSnapshot?:string};
 export type Plan = {date:string;start?:string;end?:string};
-export type State = {version:number;workspace:Workspace;entries:Entries;links:Record<string,string>;orders:Record<string,string[]>;plans:Record<string,Plan>;sessions:Session[];settings:{pinnedFeatures?:string[];showProjectFilters?:boolean;calendarSidebarWidth?:number;theme:'spring'|'minimal';avatar:'avatar'|'ball';showOuterProgress?:boolean;timers?:Record<string,{mode:'up'|'down';minutes:number;baseline:number}>};applied:string[]};
+export type State = {phases?:RunningPhase[];version:number;workspace:Workspace;entries:Entries;links:Record<string,string>;orders:Record<string,string[]>;plans:Record<string,Plan>;sessions:Session[];settings:{pinnedFeatures?:string[];showProjectFilters?:boolean;calendarSidebarWidth?:number;theme:'spring'|'minimal';avatar:'avatar'|'ball';showOuterProgress?:boolean;timers?:Record<string,{mode:'up'|'down';minutes:number;baseline:number}>};applied:string[]};
 export type Command =
+ | {type:'phaseAdd';phase:Phase} | {type:'phaseExtend'} | {type:'phaseStop';id:string}
  | {type:'entries';patch:Entries}
  | {type:'paperMove';source:string;target:string}
  | {type:'workspace';base:Workspace;next:Workspace}
@@ -34,7 +36,7 @@ export function reconcile(s:State, updatePaper:Set<string>=new Set()):State {
   const plan=paperPlan(key);const t=s.workspace.tasks.find(t=>t.id===id);
   if(t&&updatePaper.has(key)){if(!t.done&&entry.done)t.completedOn=today();if(t.done&&!entry.done)delete t.completedOn;t.title=entry.text;t.done=entry.done;t.date=plan.date;}
   else if(!t) s.workspace.tasks.push({id,title:entry.text,projectId:'',minutes:0,date:plan.date,done:entry.done,completedOn:entry.done?today():undefined});
-  if(updatePaper.has(key)||!s.plans[id])s.plans[id]=plan;
+  if(!s.plans[id]||(updatePaper.has(key)&&(s.plans[id].date!==plan.date||key.includes(':time:'))))s.plans[id]=plan;
  }
  for(const t of s.workspace.tasks){ensurePaper(s,t.id);if(!s.plans[t.id])s.plans[t.id]={date:t.date};if(t.date){const ids=s.orders[t.date]??=[];if(!ids.includes(t.id))ids.push(t.id);}}
  for(const date of Object.keys(s.orders)){s.orders[date]=s.orders[date].filter((id,i,a)=>a.indexOf(id)===i&&s.workspace.tasks.some(t=>t.id===id&&t.date===date));}
@@ -61,6 +63,21 @@ export function prepareSessionCorrection(s:State,previous:Session|null,input:{ta
 export function reduce(s0:State,c:Command,at=Date.now()):State {
  const s=copy(s0);
  switch(c.type){
+ case 'phaseAdd':{
+  const p={...c.phase,through:''};validatePhase(p);
+  if(s.phases?.some(x=>x.id===p.id))break;
+  if(p.start<today(at))throw Error('请选择今天或之后的日期');
+  if(p.source&&!s.workspace.tasks.some(t=>t.id===p.source))throw Error('原事项已移除');
+  extend(s,p,today(at));(s.phases??=[]).push(p);break;
+ }
+ case 'phaseExtend':for(const p of s.phases??[])extend(s,p,today(at));break;
+ case 'phaseStop':{
+  const p=s.phases?.find(x=>x.id===c.id);if(!p)break;
+  const ids=new Set(untouched(s,p,at).map(t=>t.id));
+  s.workspace.tasks=s.workspace.tasks.filter(t=>!ids.has(t.id));
+  for(const id of ids){syncPaper(s,id);delete s.plans[id];}
+  s.phases=s.phases?.filter(x=>x.id!==c.id);break;
+ }
  case 'paperMove':{
   if(c.source===c.target||!s.entries[c.source]?.text.trim())break;
   const a=s.entries[c.source],b=s.entries[c.target]??{text:'',done:false},aid=s.links[c.source],bid=s.links[c.target];

@@ -50,3 +50,36 @@ test('feature visibility only changes preferences; hidden modules retain task, n
 test('quote entries survive state round trip without becoming calendar tasks or replacing daily notes',()=>{const key='2026-10-16:quote:sample',text=JSON.stringify({v:1,text:'慢慢来。',source:'书页'});let s=initialState(undefined,{'2026-10-16:note:0':{text:'当天内容',done:false}});s=reduce(s,{type:'entries',patch:{[key]:{text,done:false}}});s=JSON.parse(JSON.stringify(s));assert.equal(s.entries[key].text,text);assert.equal(s.entries['2026-10-16:note:0'].text,'当天内容');assert.equal(s.workspace.tasks.length,0);assert.deepEqual(s.sessions,[]);s=reduce(s,{type:'entries',patch:{[key]:{text:'',done:false}}});assert.equal(s.entries[key].text,'');s=reduce(s,{type:'entries',patch:{[key]:{text,done:false}}});assert.equal(s.entries[key].text,text);});
 
 test('sidebar order persists user order, removes duplicates and ignores removed feature ids',()=>{assert.deepEqual(pinnedFeatures(['calendar','quotes','today','calendar','missing']),['calendar','quotes','today']);let s=initialState();s=reduce(s,{type:'settings',patch:{pinnedFeatures:['calendar','today','quotes']}});assert.deepEqual(pinnedFeatures(JSON.parse(JSON.stringify(s)).settings.pinnedFeatures),['calendar','today','quotes']);});
+
+const phase={id:'practice',title:'练习',start:'2027-01-01',end:'2027-01-03',times:['08:30','20:30'],minutes:25,projectId:''};
+const morning=Date.parse('2027-01-01T08:00:00+08:00');
+test('daily phases include the last date, keep timed plans when checked, preserve completed and adjusted entries',()=>{
+ let s=reduce(initialState(),{type:'phaseAdd',phase},morning);
+ assert.equal(s.workspace.tasks.length,6);
+ const [first,second]=s.workspace.tasks;
+ assert.equal(s.plans[first.id].start,'2027-01-01T00:30:00.000Z');
+ s=reduce(s,{type:'entries',patch:{'2027-01-01:todo:0':{text:'练习',done:true}}},morning);
+ assert.equal(s.plans[first.id].start,'2027-01-01T00:30:00.000Z');
+ s=reduce(s,{type:'plan',id:second.id,plan:{date:second.date}},morning);
+ s=reduce(s,{type:'phaseStop',id:phase.id},morning);
+ assert.deepEqual(s.workspace.tasks.map(t=>t.id),[first.id,second.id]);
+ assert.equal(s.sessions.length,0);
+});
+test('open ended phases roll forward once, respect skipped days and stop permanently',()=>{
+ let s=reduce(initialState(),{type:'phaseAdd',phase:{...phase,end:''}},morning);
+ assert.equal(s.workspace.tasks.length,56);
+ s=reduce(s,{type:'remove',id:s.workspace.tasks[2].id},morning);
+ for(let i=0;i<2;i++)s=reduce(s,{type:'phaseExtend'},morning+86400000);
+ assert.equal(s.workspace.tasks.length,57);
+ s=reduce(s,{type:'phaseStop',id:phase.id},morning+86400000);
+ s=reduce(s,{type:'phaseExtend'},morning+86400000*2);
+ assert.equal(s.workspace.tasks.length,2);
+});
+test('existing dated task becomes first slot and weekly memo never becomes a task',()=>{
+ let s=reduce(initialState(),{type:'task',task:task('练习',phase.start)},morning);
+ s=reduce(s,{type:'phaseAdd',phase:{...phase,source:'练习'}},morning);
+ assert.equal(s.workspace.tasks.length,6);
+ s=reduce(s,{type:'entries',patch:{'2026-12-28:weekmemo:0':{text:'朋友来访',done:false}}},morning);
+ assert.equal(s.workspace.tasks.length,6);
+ assert.throws(()=>reduce(s,{type:'phaseAdd',phase:{...phase,id:'other',times:['09:00','09:10']}},morning));
+});

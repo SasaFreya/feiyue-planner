@@ -9,17 +9,17 @@
 从纸本的年、月、周，到桌面上的一张小清单。<br>
 安排日程、管理项目、记录真实投入，也给随想留一点空白。
 
-[![版本](https://img.shields.io/badge/版本-0.3.1-715297)](https://github.com/SasaFreya/feiyue-planner/releases/tag/v0.3.1)
+[![版本](https://img.shields.io/badge/版本-0.3.2-715297)](https://github.com/SasaFreya/feiyue-planner/releases/tag/v0.3.2)
 ![平台](https://img.shields.io/badge/macOS-Apple_Silicon-527E6B)
 ![数据](https://img.shields.io/badge/桌面数据-本机保存-D3A63E)
 
-**[访问介绍与下载页 →](https://sasafreya.github.io/feiyue-planner/)** · **[直接下载 Mac 安装包 ↓](https://github.com/SasaFreya/feiyue-planner/releases/download/v0.3.1/Feiyue-Planner-0.3.1-macOS-arm64.zip)** · [版本说明](https://github.com/SasaFreya/feiyue-planner/releases/tag/v0.3.1)
+**[访问介绍与下载页 →](https://sasafreya.github.io/feiyue-planner/)** · **[直接下载 Mac 安装包 ↓](https://github.com/SasaFreya/feiyue-planner/releases/download/v0.3.2/Feiyue-Planner-0.3.2-macOS-arm64.zip)** · [版本说明](https://github.com/SasaFreya/feiyue-planner/releases/tag/v0.3.2)
 
 <br>
 
-<a href="https://sasafreya.github.io/feiyue-planner/#film"><img src="site/assets/demo-poster.jpg" width="960" alt="飞跃真实使用画面：日历与项目安排；点击到介绍页观看已裁去桌面的录屏"></a>
+<a href="https://sasafreya.github.io/feiyue-planner/#film"><img src="site/assets/demo-poster.jpg" width="960" alt="纸本周计划示例，点击观看操作演示"></a>
 
-<sub>真实使用录屏已裁去桌面文件和背景；软件内的日程内容经作者允许展示。<a href="https://sasafreya.github.io/feiyue-planner/#film">观看演示</a>。</sub>
+<sub>演示使用虚构的花园开放日项目。<a href="https://sasafreya.github.io/feiyue-planner/#film">观看演示</a>。</sub>
 
 </div>
 
@@ -42,7 +42,7 @@
 
 ### Mac · Apple Silicon
 
-**[下载飞跃日程规划本 0.3.1（ZIP，约 111 MB）](https://github.com/SasaFreya/feiyue-planner/releases/download/v0.3.1/Feiyue-Planner-0.3.1-macOS-arm64.zip)**
+**[下载飞跃日程规划本 0.3.2（ZIP，约 111 MB）](https://github.com/SasaFreya/feiyue-planner/releases/download/v0.3.2/Feiyue-Planner-0.3.2-macOS-arm64.zip)**
 
 适用于 M 系列芯片的 Mac。安装包已经包含运行环境，不需要自行安装 Node.js 或启动开发服务器。
 
@@ -55,7 +55,7 @@
 
 | 发行平台 | 当前状态 |
 | --- | --- |
-| macOS · Apple Silicon（M 系列） | 已提供 0.3.1 ZIP |
+| macOS · Apple Silicon（M 系列） | 已提供 0.3.2 ZIP |
 | macOS · Intel | 尚未提供安装包 |
 | Windows / Linux | 尚未提供安装包 |
 | 自动更新 | 尚未实现，更新时请下载新版本 |
@@ -66,13 +66,13 @@
 SHA-256：
 
 ```text
-1dd417ca98b73f910378833b24386fd6bf9b2ee2b816b413cbb6705a33837b26
+e7f579a450bb2efe20b30f66147221e062427c9317e0c4b4817742dfc24363fe
 ```
 
 在 macOS 终端进入下载目录后运行：
 
 ```bash
-shasum -a 256 Feiyue-Planner-0.3.1-macOS-arm64.zip
+shasum -a 256 Feiyue-Planner-0.3.2-macOS-arm64.zip
 ```
 
 </details>
@@ -83,10 +83,10 @@ shasum -a 256 Feiyue-Planner-0.3.1-macOS-arm64.zip
 - **年度纵览**：十二个月 × 31 日的重要记录，禁用不存在的日期。
 - **月度事项**：按季度组织，每月六项可以勾选的事项与小日历。
 - **周计划**：一周七列、每天五项待办、5–24 点时间轴和每日随记。
-- **周自由栏**：先收集待分配事项，支持增加行数；另有自由书写区。
+- **周重点和进展**：左侧拖动排序，上方点击留白可按回车分点记录。右侧用 `# 项目名` 分段，按同名标题跨周续写。整理给 AI 时可编辑预览并手动复制。
 - **移动和撤销**：在事项、时间格和自由栏间拖动；已有内容的落点可交换，支持撤销并保护后续编辑。
 
-原来的纸本结构保留在“笔记与心愿”等相关入口。常用功能可以固定在侧栏，其他功能收进“功能库”；隐藏入口不会删除已有记录。
+从「纸本与笔记」或「日历 → 纸本周计划」打开。常用功能可以固定在侧栏，其他功能收进“功能库”；隐藏入口不会删除已有记录。
 
 ## 桌面上的一张小清单
 
@@ -95,6 +95,8 @@ shasum -a 256 Feiyue-Planner-0.3.1-macOS-arm64.zip
 **完整窗口、小清单和本机浏览器使用同一份本机数据。** 应用运行时，从菜单栏打开 `http://127.0.0.1:17863` 就能在浏览器查看。关闭主窗口不等于退出应用；菜单栏提供退出入口。
 
 ## 项目、日历和真实用时
+
+项目预设色旁的圆点支持取色和 HEX 输入。周页的「阶段安排」可以每天设置一至两次，按日期结束或手动停止。按北京时间提前排好最多 28 天，打开应用时继续补排。
 
 | 模块 | 可以做什么 |
 | --- | --- |
@@ -115,7 +117,7 @@ shasum -a 256 Feiyue-Planner-0.3.1-macOS-arm64.zip
 
 - 桌面主数据库：`~/Library/Application Support/FeiyuePlanner/planner.sqlite`。
 - 应用提供完整 JSON 导出，以及本机每日快照和最近更新快照。**目前没有可视化完整恢复 / 导入流程。**
-- 升级优先使用已有本机库；0.3.1 发行包固定使用空种子，不包含作者的日程、SQLite 数据库或备份。
+- 升级优先使用已有本机库；0.3.2 发行包固定使用空种子，不包含作者的日程、SQLite 数据库或备份。
 - 备份数据库前建议正常退出应用，并保留相关 WAL / SHM 文件；不要只拷贝运行中的主 SQLite 文件。
 - 数据目前没有应用级加密。开启外部连接器、导入或导出时，请留意你选择的服务和文件位置。
 
@@ -194,27 +196,10 @@ site/           GitHub Pages 介绍与下载页
 docs/           设计记录、功能进展与验收边界
 ```
 
-生产部署继续使用 `.openai/hosting.json` 中注册的既有 Sites 项目；检查纯结构迁移、测试和构建，使用私人发布流程。不要把本机数据库、安装备份、环境变量或私人种子上传到仓库和部署包。
+部署时请配置自己的托管项目。不要把本机数据库、安装备份、环境变量或私人种子上传到仓库和部署包。
 
 ## 当前进展
 
-- **0.3.1 · 2026-10-20**：公开源码与 Apple Silicon Mac ZIP；发行构建使用空种子，保留已有用户库。26 项回归测试、TypeScript 和生产构建通过；发行包空种子与签名完整性已检查。
-- **2026-10-21**：完善项目介绍与 GitHub Pages 下载页。真实录屏裁去桌面与背景，经作者允许保留软件内记录。
-- **仍待完成**：Apple 公证、其他平台安装包、自动更新、可视化完整恢复，以及桌面与云端的跨设备同步验收。
-
-每次设计决定和实际状态持续记录在 [产品设计想法](docs/产品设计想法.md)，讨论中的想法与已交付功能分别标记。
-
-## 致谢与许可说明
-
-飞跃使用 React、Electron、SQLite、FullCalendar、dnd-kit、rrule、shadcn/ui 等项目；接入与授权出处见 [依赖声明](public/open-source-integrations-NOTICES.txt) 和源码内对应的许可文件。项目介绍的组织方式参考了 [TextFold](https://github.com/chenxiachan/textfold)，文案与界面为飞跃重新编写。
-
-**当前仓库公开源码，但尚未指定项目整体的开源许可证。** 查看源码不等于获得任意再分发许可；第三方组件仍遵循各自许可证。
-
----
-
-<div align="center">
-
-如果飞跃对你有帮助，欢迎 [Star 项目](https://github.com/SasaFreya/feiyue-planner) 或分享你的使用反馈。<br>
-由 [SasaFreya](https://github.com/SasaFreya) 制作。
-
-</div>
+- **0.3.2** 新增纸本周页、阶段安排、项目自定义色与本机整理预览。[查看版本说明](https://github.com/SasaFreya/feiyue-planner/releases/tag/v0.3.2)
+- **0.3.1** 首次发布 Apple Silicon 安装包。
+- **后续** Apple 公证、其他平台、自动更新与跨设备同步尚未完成。

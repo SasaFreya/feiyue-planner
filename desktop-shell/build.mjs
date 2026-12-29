@@ -12,5 +12,5 @@ copyFileSync(join(root,'desktop-shell/preload.cjs'),join(out,'preload.cjs'));
 // Distributable builds always start empty; never read the developer's local database.
 const seed={workspace:{projects:[],tasks:[],notes:{},capacity:480,feedback:[]},entries:{}};
 writeFileSync(join(out,'seed.json'),JSON.stringify(seed));
-writeFileSync(join(out,'package.json'),JSON.stringify({name:'feiyue-planner',productName:'飞跃日程规划本',version:'0.3.1',main:'main.cjs',description:'飞跃日程规划本 · 桌面规划与实际计时',author:'Feiyue',private:true}));
+writeFileSync(join(out,'package.json'),JSON.stringify({name:'feiyue-planner',productName:'飞跃日程规划本',version:'0.3.2',main:'main.cjs',description:'飞跃日程规划本 · 桌面规划与实际计时',author:'Feiyue',private:true}));
 console.log('桌面界面与空数据发行包已构建。');

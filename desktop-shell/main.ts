@@ -2,6 +2,8 @@ import {app,BrowserWindow,ipcMain,Menu,Tray,nativeImage,powerMonitor,shell,dialo
 import {join} from 'node:path';
 import {existsSync,readFileSync,writeFileSync} from 'node:fs';
 import {startServer} from './server';
+import {monitorWindow} from './window-health';
+import {dragPosition} from './window-position';
 import {activeSession} from '../features/shared/model';
 let main:BrowserWindow,ball:BrowserWindow,widget:BrowserWindow,tray:Tray;
 let service:Awaited<ReturnType<typeof startServer>>|undefined;let origin='';let shuttingDown=false;let dragStart:{x:number;y:number;bounds:Electron.Rectangle}|undefined;
@@ -17,6 +19,7 @@ else {
   main.on('close',e=>{if(!shuttingDown){e.preventDefault();main.hide();}});
   ball=create({width:90,height:90,frame:false,transparent:true,hasShadow:false,alwaysOnTop:true,resizable:false,skipTaskbar:true,backgroundColor:'#00000000'});
   widget=create({width:350,height:480,minWidth:320,minHeight:360,frame:false,alwaysOnTop:true,skipTaskbar:true,resizable:true,backgroundColor:'#fffcf7'});
+  for(const [name,win] of [['main',main],['ball',ball],['widget',widget]] as const)monitorWindow(win,name,dataDir);
   const {screen}=await import('electron');const frame=screen.getPrimaryDisplay().workArea;ball.setPosition(frame.x+frame.width-125,frame.y+frame.height-150);
   try{const pos=JSON.parse(readFileSync(join(dataDir,'position.json'),'utf8'));if(screen.getAllDisplays().some(d=>pos.x>=d.workArea.x&&pos.y>=d.workArea.y&&pos.x+90<=d.workArea.x+d.workArea.width&&pos.y+90<=d.workArea.y+d.workArea.height))ball.setPosition(pos.x,pos.y);}catch{}
   ball.setVisibleOnAllWorkspaces(true,{visibleOnFullScreen:true});widget.setVisibleOnAllWorkspaces(true,{visibleOnFullScreen:true});
@@ -28,7 +31,7 @@ else {
   Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'飞跃',submenu:[{label:'关于飞跃',click:()=>dialog.showMessageBox({message:'飞跃日程规划本',detail:'桌面与浏览器共享本机数据。关闭主窗口后计时继续，退出或睡眠自动暂停。'})},{type:'separator'},{role:'quit'}]},{label:'编辑',submenu:[{role:'undo'},{role:'redo'},{type:'separator'},{role:'cut'},{role:'copy'},{role:'paste'},{role:'selectAll'}]},{label:'窗口',submenu:[{role:'minimize'},{role:'zoom'},{label:'完整规划',click:()=>main.show()}]}]));
   const allowed=(event:Electron.IpcMainEvent)=>[ball,widget,main].some(w=>w.webContents.id===event.sender.id);
   ipcMain.on('feiyue:window',(event,action)=>{if(!allowed(event))return;if(action==='toggle')toggle();if(action==='hide')widget.hide();if(action==='main'||action==='projects'){main.show();main.focus();if(action==='projects')main.webContents.send('feiyue:navigate','projects');}});
-  ipcMain.on('feiyue:drag',(event,action,x,y)=>{if(event.sender.id!==ball.webContents.id||!Number.isFinite(x)||!Number.isFinite(y))return;if(action==='begin')dragStart={x,y,bounds:ball.getBounds()};if(action==='move'&&dragStart){ball.setPosition(Math.round(dragStart.bounds.x+x-dragStart.x),Math.round(dragStart.bounds.y+y-dragStart.y));widget.hide();}if(action==='end'){dragStart=undefined;const bounds=ball.getBounds();writeFileSync(join(dataDir,'position.json'),JSON.stringify({x:bounds.x,y:bounds.y}));}});
+  ipcMain.on('feiyue:drag',(event,action,x,y)=>{if(event.sender.id!==ball.webContents.id||!Number.isFinite(x)||!Number.isFinite(y))return;if(action==='begin')dragStart={x,y,bounds:ball.getBounds()};if(action==='move'&&dragStart){const position=dragPosition(dragStart,x,y);if(!position)return;ball.setPosition(position.x,position.y);widget.hide();}if(action==='end'){dragStart=undefined;const bounds=ball.getBounds();writeFileSync(join(dataDir,'position.json'),JSON.stringify({x:bounds.x,y:bounds.y}));}});
   function pause(review=false){if(service&&activeSession(service.store.read()))service.store.execute({type:'pause',at:Date.now(),review},crypto.randomUUID());}
   powerMonitor.on('suspend',()=>pause());powerMonitor.on('shutdown',()=>pause());
   app.on('before-quit',()=>{shuttingDown=true;pause();service?.close();});

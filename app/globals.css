@@ -134,3 +134,78 @@ html[data-planner-theme=minimal] .feiyue-widget{background:var(--background)}htm
 /* Calendar intake uses preview, never automatic task creation. */
 .calendar-header-actions{display:flex;gap:8px;flex-wrap:wrap}.hub-calendar.files-over .fullcalendar-surface{outline:2px solid #9bb48f;outline-offset:3px}.import-dialog{position:fixed;inset:0;width:min(740px,calc(100vw - 32px));max-height:88vh;overflow:auto;margin:auto;border:1px solid #deddd2;border-radius:15px;padding:26px;background:#fffdf8;color:#44493f;box-shadow:0 18px 55px #2b32221a}.import-dialog::backdrop{background:#292d2938}.import-dialog>header,.import-dialog>footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.import-dialog h2{font-size:21px;font-weight:500;margin:9px 0 0}.import-dialog>header small{font-size:9px;letter-spacing:1.5px;color:#878a7b}.import-dialog button{border:1px solid #dddcd0;border-radius:7px;background:#f4f3eb;padding:8px 12px;font-size:12px;color:inherit;cursor:pointer}.import-dialog>header button{border:0;background:transparent;padding:5px}.import-dialog button:disabled{opacity:.45;cursor:default}.import-dialog .subtle{font-size:11px;line-height:1.9}.import-files{display:inline-flex;align-items:center;gap:8px;font-size:12px;position:relative;overflow:hidden;background:#eeeaeF;border-radius:7px;padding:9px 12px;cursor:pointer}.import-files input{position:absolute;inset:0;opacity:0;cursor:pointer}.import-file{display:inline-flex;align-items:center;gap:4px;margin-left:9px;font-size:10px;color:#7c8170;max-width:260px;overflow-wrap:anywhere}.import-text-label{display:flex;flex-direction:column;gap:9px;font-size:11px;color:#7c8170;margin-top:18px}.import-text-label textarea{width:100%;height:145px;padding:12px;background:#fffdf8;color:inherit;border:1px solid #e1e0d5;border-radius:7px;resize:vertical;font-size:12px;line-height:1.8}.import-options{display:flex;align-items:end;gap:12px;margin:16px 0}.import-options label{display:flex;flex-direction:column;gap:5px;font-size:10px;color:#8b8e7f;min-width:0;flex:1}.import-options input,.import-options select{width:100%;padding:7px;background:transparent;border:0;border-bottom:1px solid #e0e0d5;font-size:12px;color:#535949}.import-candidates article{border-top:1px solid #e3e2d8;padding:15px 0}.import-candidates article>header{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px}.import-candidates header label{display:flex;align-items:center;gap:6px}.import-candidates header small{color:#919584;font-size:10px}.import-candidates article>input{display:block;width:100%;border:0;border-bottom:1px solid #eeeee3;background:transparent;padding:10px 0;font-size:14px;color:#404838}.import-candidates article>div{display:flex;align-items:center;gap:10px;font-size:10px;margin-top:12px;flex-wrap:wrap}.import-candidates input[type=date]{font-size:11px;padding:5px;border:1px solid #dedfd2;border-radius:5px;background:transparent;margin-left:7px}.import-candidates p,.import-candidates summary{font-size:10px;color:#8e927f;line-height:1.8}.import-candidates summary{cursor:pointer}.import-candidates pre,.task-import-source pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:11px;line-height:1.8;background:#f4f3ec;padding:12px;border-radius:6px}.import-candidates .for-others>header{color:#9a8d7a}.import-dialog>footer{position:sticky;bottom:-26px;background:#fffdf8;border-top:1px solid #e3e3d7;padding:16px 0;margin-top:20px;font-size:11px}.import-dialog>footer button:last-child{background:#e3eadc;border:0}.import-dialog .import-add-manual{border:0;background:transparent;padding-left:0;color:#848c76}.import-location{overflow-wrap:anywhere}.import-day{font-size:11px;color:#74866a}.import-preferences{margin:24px 0;padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.import-preferences label{display:flex;flex-direction:column;gap:8px;margin:12px 0;font-size:12px}.import-preferences input{width:100%;max-width:650px;padding:9px;border:1px solid var(--border);background:transparent;border-radius:7px;color:inherit}.import-preferences button{margin:8px 10px 0 0}.task-import-source{margin-top:24px;font-size:12px}.task-import-source small{display:block;overflow-wrap:anywhere;color:#8b917e}.task-import-source p{overflow-wrap:anywhere}
 @media(max-width:780px){.board-toolbar{align-items:flex-start;flex-wrap:wrap}.board-toolbar>div{flex-wrap:wrap}.project-board .section-heading{align-items:flex-start}.board-column{flex-basis:258px}.import-options{flex-wrap:wrap}.import-options button{margin-top:6px}}@media(max-width:620px){.sidebar-sort-row{flex-shrink:0}.hub-sidebar nav .sidebar-grip{opacity:.5}.hub-sidebar nav .sidebar-sort-row>button:first-child{padding-right:25px}.import-dialog{padding:18px}.import-dialog>footer{bottom:-18px}.import-dialog h2{font-size:18px}.import-options label{min-width:100px}}
+
+/* Direct editing: quiet fields, generous spacing, explicit completion. */
+.task-editor-live{padding:34px 32px;width:min(460px,100vw);background:var(--background);box-shadow:-12px 0 40px #3028360a}
+.task-editor-live>header{align-items:flex-start;margin-bottom:8px}.task-editor-live>header small{font-size:11px;color:var(--muted-foreground);letter-spacing:.06em}.task-editor-live h3{font-size:21px;margin:10px 0 0;font-weight:500}.task-editor-live>header button{border:0;background:transparent;font-size:12px;color:var(--muted-foreground)}
+.task-editor-live form{display:flex;flex-direction:column;gap:27px;margin-top:28px}.task-editor-live form>label,.task-editor-live .editor-field-pair label,.task-editor-live .editor-time-fields label{display:flex;flex-direction:column;gap:11px;font-size:12px;color:var(--muted-foreground)}
+.task-editor-live input:not([type=checkbox]),.task-editor-live select{width:100%;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;padding:11px 2px;font-size:14px;box-shadow:none}.task-editor-live input:focus,.task-editor-live select:focus{outline:0;border-color:var(--primary)}.task-editor-live input:focus-visible,.task-editor-live select:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:3px}
+.task-editor-live .editor-title-label input{font-size:19px;line-height:1.7}.task-editor-live form>.editor-complete,.task-editor-live form>.editor-time-toggle{flex-direction:row;align-items:center;gap:10px}.task-editor-live .editor-complete{color:var(--foreground);padding:13px 0;border-bottom:1px solid var(--border)}.task-editor-live input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary);flex-shrink:0}.editor-field-pair{display:grid;grid-template-columns:1.3fr 1fr;gap:26px}.editor-field-pair small{font-size:10px}.editor-time-fields{display:grid;gap:22px}.editor-save-status{min-height:18px;font-size:11px;color:var(--muted-foreground);margin:14px 0 0}.task-editor-live footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border)}.task-editor-live footer .danger-text{border:0;padding:0;background:transparent;font-size:12px}.task-editor-live footer span{display:block;font-size:10px;margin-top:8px;color:var(--muted-foreground)}
+.calendar-pool-row{display:flex;align-items:center;gap:10px}.calendar-pool-row>input{width:16px;height:16px;flex-shrink:0;accent-color:var(--primary)}.calendar-pool-row .calendar-pool-event{flex:1;min-width:0}
+.import-dialog{width:min(700px,calc(100vw - 32px));padding:32px 36px;border:0;border-radius:20px;background:var(--background);color:var(--foreground)}.import-dialog h2{font-size:25px}.import-dialog .subtle{color:var(--muted-foreground);font-size:12px}.import-intake-heading{display:flex;justify-content:space-between;gap:14px;margin:30px 0 17px;font-size:12px}.import-intake-heading small{font-size:10px;color:var(--muted-foreground)}.import-text-label textarea{height:155px;background:var(--card);padding:17px;line-height:1.9;border-radius:10px}.import-empty{padding:24px 0 30px;font-size:12px;color:var(--muted-foreground)}.import-candidates article{padding:23px 0}.import-candidates article>input{padding:14px 0;font-size:15px}.import-options{gap:20px;margin:23px 0}.import-archive-options{border-top:1px solid var(--border);margin-top:24px;padding-top:19px;font-size:11px;color:var(--muted-foreground)}.import-archive-options summary{cursor:pointer}.import-archive-options label{display:flex;gap:9px;align-items:center;margin-top:18px}.import-dialog>footer{bottom:-32px;background:var(--background);padding:21px 0}.import-dialog>footer button:last-child{background:var(--secondary);color:var(--foreground);padding:11px 17px}
+@media(max-width:620px){.task-editor-live{padding:26px 22px}.import-dialog{padding:24px}.import-dialog>footer{bottom:-24px}.import-intake-heading{flex-wrap:wrap}.editor-field-pair{gap:18px}}
+
+/* 周页沿用纸本的自由栏与书写区 */
+.planner .week-grid{grid-template-columns:190px repeat(7,minmax(108px,1fr)) 240px}
+.week-priorities{border-left:0;border-right:1px solid var(--border)}
+.week-priorities .inbox-list{padding:10px}
+.week-journal{min-width:0}
+.week-journal .free-notes textarea{min-height:360px;line-height:1.9;overflow-wrap:anywhere}
+.journal-actions,.week-journal footer{display:flex;align-items:center;gap:8px}
+.journal-actions{padding:12px}
+.week-journal :is(select,button),.journal-jump{color:inherit;font:inherit;font-size:13px;cursor:pointer;background:transparent;border:none;padding:6px}
+.week-journal select{min-width:0;flex:1;border-bottom:1px solid currentColor}
+.week-journal button:disabled{opacity:.55;cursor:default}
+.week-journal button:hover,.journal-jump:hover{text-decoration:underline}
+.journal-past{margin:0 14px 12px;font-size:12px}
+.journal-past summary{cursor:pointer}
+.journal-past p{white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto}
+.week-journal .journal-export{margin:6px 12px 16px;border:1px solid currentColor;border-radius:7px;padding:6px 12px}
+.free-column .paper-day-panel{padding:16px 12px;border-top:1px solid var(--border)}
+.week-journal dialog{margin:auto;width:min(540px,94vw);background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:12px;padding:20px}
+.week-journal dialog p,.week-journal footer{font-size:13px;margin:10px 0}
+.week-journal dialog textarea{width:100%;height:48vh;padding:12px;line-height:1.7;border:1px solid var(--border);background:var(--card);color:inherit}
+.week-journal footer span{margin-right:auto}
+@media(max-width:760px){.paper-caption>span:last-child{display:none}.week-journal .free-notes textarea{min-height:260px}}
+@media(min-width:1101px){
+  .hub-main .planner .week-grid{grid-template-columns:180px repeat(7,minmax(100px,1fr)) 222px}
+  .hub-main .planner .day-heading{gap:4px;padding:10px 5px}
+  .hub-main .planner .day-heading .day-number{font-size:26px}
+  .hub-main .planner .day-heading div,.hub-main .planner .day-heading small{font-size:11px}
+}
+.hub-main .planner .writing-row input{min-width:0;width:100%;height:100%;padding:2px 0;background:transparent;border:none;border-radius:0}
+.hub-main .planner .writing-row button{min-width:0;min-height:0;padding:0;flex-shrink:0}
+.hub-main .planner .writing-row button[role=checkbox]{width:14px;height:14px}
+.hub-main .planner .week-journal textarea#week-free-notes{background:transparent;border:none;padding:0;color:inherit}
+.hub-main .planner .journal-actions button{white-space:nowrap;padding:5px}
+.hub-main .planner .journal-actions select{max-width:100%;min-width:0}
+.week-journal .journal-branch{display:block;margin:0 12px 6px;font-size:12px}
+
+ul.week-margin{list-style:none;cursor:text;padding:10px 22px;margin:0;color:var(--foreground);background:var(--card)}
+.week-margin li{display:flex;gap:13px;align-items:flex-start}
+.week-margin li::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none;margin-top:12px}
+.hub-main .planner ul.week-margin textarea,.hub-main .planner ul.week-margin textarea:focus{flex:1;width:100%;min-width:0;min-height:29px;border:none;box-shadow:none;outline:none;background:transparent;resize:none;padding:0;margin:0;field-sizing:content;line-height:29px;font-size:15px;color:inherit;overflow-wrap:anywhere}
+.phase-dialog{margin:auto;width:min(460px,94vw);max-height:86dvh;overflow:auto;border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:14px;padding:20px;text-align:left}
+.phase-dialog header,.phase-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.phase-dialog header h2{font-size:18px;margin:0}
+.phase-dialog .integration-form{padding:0;border:none;margin:16px 0 0;gap:12px}
+.phase-dialog .phase-row label{flex:1;min-width:0}
+.phase-dialog article{border-bottom:1px solid var(--border);padding:14px 0;font-size:14px;overflow-wrap:anywhere}
+.phase-dialog small,.phase-dialog p{display:block;font-size:12px;margin:6px 0;line-height:1.7}
+.phase-dialog button{font-size:13px}
+.phase-dialog button:disabled{opacity:.55}
+.integration-page>.phase-open{margin-bottom:14px}
+@media(max-width:600px){.planner .paper-caption{gap:6px;flex-wrap:wrap}.planner .paper-caption>span:first-child{display:none}}
+
+.hub-main button.custom-color-dot{display:inline-grid;place-items:center;width:18px;height:18px;min-height:0;flex:none;padding:0!important;border-radius:50%!important;border:1px solid var(--muted-foreground)!important;color:var(--foreground)}
+.hub-main .quick-add .custom-color-dot{width:24px;height:24px}
+.project-color-dialog{width:min(330px,92vw);margin:auto;padding:21px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--foreground)}
+.project-color-dialog h3{font-size:16px;font-weight:600;margin:0 0 16px}
+.color-inputs,.project-color-dialog footer,.project-color-dialog button{display:flex;align-items:center;gap:8px}
+.color-inputs input{min-width:0;flex:1;border:1px solid var(--border);border-radius:7px;padding:7px;font:15px monospace;height:38px}
+.color-inputs input[type=color]{flex:none;cursor:pointer;padding:2px;width:44px}
+.project-color-dialog small{display:block;margin-top:8px;color:var(--muted-foreground);font-size:12px}
+.project-color-dialog footer{justify-content:flex-end;margin-top:20px}
+.project-color-dialog button{cursor:pointer;border:1px solid var(--border);padding:7px 12px;border-radius:8px;font-size:13px}
+.project-color-dialog footer button:last-child{background:var(--primary);color:var(--primary-foreground)}
+.project-color-dialog button:disabled{opacity:.45;cursor:default}

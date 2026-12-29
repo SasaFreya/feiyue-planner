@@ -2,7 +2,7 @@ export const features=[
  {id:'today',name:'今天',description:'每天的事项、顺序、勾选与计时。',group:'规划与执行'},
  {id:'calendar',name:'日历',description:'在日、周、月、年之间查看计划和实际时间。',group:'规划与执行'},
  {id:'projects',name:'项目与分类',description:'管理项目、任务和颜色。',group:'规划与执行'},
- {id:'paper',name:'笔记与心愿',description:'每日感想、周随笔、月度心愿和以往备忘。',group:'记录与回顾'},
+ {id:'paper',name:'纸本与笔记',description:'周重点、七天安排、项目进展与笔记心愿。',group:'记录与回顾'},
  {id:'quotes',name:'句子收藏',description:'留住触动你的话，也可以记下来源。',group:'记录与回顾'},
  {id:'reports',name:'时间记录',description:'按事项或项目查看日、周、月、年工时，补录与修正时段。',group:'记录与回顾'},
  {id:'capacity',name:'项目管理',description:'在轻量看板中管理项目事项、截止日期与投入，按需分配安排。',group:'更多工具'},
